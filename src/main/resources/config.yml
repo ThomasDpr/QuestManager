@@ -1,0 +1,43 @@
+# ─────────────────────────────────────────
+#  QuestManager — Configuration principale
+# ─────────────────────────────────────────
+
+# Type de base de données : "postgresql" ou "sqlite"
+database:
+  type: "postgresql"
+
+  # ── PostgreSQL ──────────────────────────
+  postgresql:
+    host: "localhost"
+    port: 5432
+    database: "questmanager"
+    username: "quest_user"
+    password: "changeme"
+    # Taille du pool HikariCP
+    pool-size: 5
+
+  # ── SQLite (fallback) ────────────────────
+  # Utilisé automatiquement si type: "sqlite"
+  # Le fichier sera créé dans le dossier du plugin.
+  sqlite:
+    file: "questmanager.db"
+
+# ─────────────────────────────────────────
+#  Quêtes journalières
+# ─────────────────────────────────────────
+quests:
+  # Nombre de quêtes proposées par joueur chaque jour
+  daily-count: 3
+
+  # Heure de reset (format 24h, timezone serveur)
+  reset-hour: 6
+
+# ─────────────────────────────────────────
+#  Messages
+# ─────────────────────────────────────────
+messages:
+  prefix: "&8[&6Quest&8] &r"
+  quest-completed: "&aQuête complétée : &e{quest_name}&a ! +&e{xp} XP"
+  quest-progress: "&7Progression : &f{current}&7/&f{target}"
+  no-quests: "&cAucune quête active. Revenez demain !"
+  survival-only: "&cLes quêtes ne sont actives qu'en mode Survie."

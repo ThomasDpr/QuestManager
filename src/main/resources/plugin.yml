@@ -1,0 +1,22 @@
+name: QuestManager
+version: '${version}'
+main: fr.thomas.questmanager.QuestManager
+api-version: '1.21'
+description: Daily quests plugin — unique per-player quests that reset every day.
+author: ThomasDpr
+website: https://github.com/ThomasDpr/QuestManager
+
+commands:
+  quest:
+    description: View your daily quests
+    usage: /quest
+    aliases: [quests, q]
+  questadmin:
+    description: Admin commands for QuestManager (dev only)
+    usage: /questadmin <reload|reset <player>|shuffle <player>>
+    permission: questmanager.admin
+
+permissions:
+  questmanager.admin:
+    description: Access to admin/dev commands
+    default: op
